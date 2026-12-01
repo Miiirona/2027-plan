@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027년 지출 & 자기계발 통합 체크리스트</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#3D086D',
+                            sub: '#6A1B9A',
+                            light: '#F3E5F5',
+                            lighter: '#FAF5FC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8F9FA;
+            color: #111827;
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F3F5;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+
+        /* 커스텀 체크박스 스타일 */
+        .custom-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 2px solid #CBD5E1;
+            border-radius: 0.375rem;
+            background-color: #FFFFFF;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease-in-out;
+            flex-shrink: 0;
+        }
+        .custom-checkbox:hover {
+            border-color: #6A1B9A;
+        }
+        .custom-checkbox:checked {
+            background-color: #3D086D;
+            border-color: #3D086D;
+            background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+        }
+
+        /* 숫자 입력 화살표 제거 */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 상단 헤더 -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-brand-dark text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+                    27
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-extrabold text-gray-900 tracking-tight leading-tight">
+                        2027 목표 & 예산 대시보드
+                    </h1>
+                    <p class="text-xs text-gray-500 hidden sm:block">부채 500만 원 완납 · 독학사 2단계 6과목 단독 취득 · 구글 PM 수료</p>
+                </div>
+            </div>
+
+            <!-- 데이터 백업/복원/초기화 버튼 그룹 -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <span id="save-indicator" class="hidden md:inline-flex items-center gap-1 text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full mr-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> 자동 저장됨
+                </span>
+                <button onclick="exportData()" class="px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition flex items-center gap-1" title="JSON 파일로 백업">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    <span class="hidden sm:inline">백업</span>
+                </button>
+                <label class="px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition flex items-center gap-1 cursor-pointer" title="JSON 백업 파일 불러오기">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                    <span class="hidden sm:inline">복원</span>
+                    <input type="file" id="import-file" accept=".json" class="hidden" onchange="importData(event)">
+                </label>
+                <button onclick="openResetModal()" class="px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg transition flex items-center gap-1" title="전체 데이터 초기화">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                    <span class="hidden sm:inline">초기화</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 컨테이너 -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- 상단 3대 핵심 목표 진행률 요약 카드 -->
+        <section aria-label="핵심 목표 진행률 요약" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- 1. 부채 500만 원 상환 & 비상금 현황 -->
+            <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-dark bg-brand-light px-2.5 py-0.5 rounded-full">1. 재무 핵심</span>
+                        <span id="kpi-debt-pct" class="text-lg font-extrabold text-brand-dark">0%</span>
+                    </div>
+                    <h2 class="text-sm font-bold text-gray-800">부채 500만 원 상환 & 비상금</h2>
+                    <p id="kpi-debt-detail" class="text-xs text-gray-500 mt-1">상환 0원 / 잔액 5,000,000원</p>
+                </div>
+                <div class="mt-4">
+                    <div class="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden">
+                        <div id="kpi-debt-bar" class="bg-brand-dark h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <p id="kpi-debt-sub" class="text-[11px] text-gray-500 mt-1.5">1~5월 월 102만 원 상환 · 6~12월 비상금 누적 0원</p>
+                </div>
+            </div>
+
+            <!-- 2. 독학사 2단계 (경영학 6과목) 준비율 -->
+            <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-sub bg-purple-50 px-2.5 py-0.5 rounded-full">2. 5월 시험 (30학점)</span>
+                        <span id="kpi-bachelor-pct" class="text-lg font-extrabold text-brand-sub">0%</span>
+                    </div>
+                    <h2 class="text-sm font-bold text-gray-800">독학사 2단계 (경영학 6과목)</h2>
+                    <p id="kpi-bachelor-detail" class="text-xs text-gray-500 mt-1">단계 완료 0 / 24단계</p>
+                </div>
+                <div class="mt-4">
+                    <div class="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden">
+                        <div id="kpi-bachelor-bar" class="bg-brand-sub h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <p class="text-[11px] text-gray-500 mt-1.5">온라인 강의 없이 6과목 단독 집중 취득</p>
+                </div>
+            </div>
+
+            <!-- 3. 코세라 구글 PM 과정 진행률 -->
+            <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">3. 하반기 완주</span>
+                        <span id="kpi-pm-count" class="text-lg font-extrabold text-emerald-700">0 / 6</span>
+                    </div>
+                    <h2 class="text-sm font-bold text-gray-800">코세라 구글 PM 수료 진도</h2>
+                    <p id="kpi-pm-detail" class="text-xs text-gray-500 mt-1">상태: 상반기 보류 · 하반기 수강 대기 (6~11월)</p>
+                </div>
+                <div class="mt-4">
+                    <div class="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden">
+                        <div id="kpi-pm-bar" class="bg-emerald-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <p class="text-[11px] text-gray-500 mt-1.5">Course 1 ~ Course 6(캡스톤) 매월 1코스 완주</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 메인 탭 네비게이션 -->
+        <nav class="bg-white p-1.5 rounded-2xl border border-gray-200 shadow-sm flex gap-1.5" aria-label="메인 메뉴 탭">
+            <button id="tab-btn-monthly" onclick="switchTab('monthly')" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 bg-brand-dark text-white shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <span>월별 통합 체크리스트 & 가계부</span>
+            </button>
+            <button id="tab-btn-bachelor" onclick="switchTab('bachelor')" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 text-gray-600 hover:bg-gray-100">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                <span>독학사 2단계 6과목 & 코세라 PM 트래커</span>
+            </button>
+        </nav>
+
+        <!-- ========================================================= -->
+        <!-- 탭 1: 2027년 월별 통합 체크리스트 (1월 ~ 12월) -->
+        <!-- ========================================================= -->
+        <div id="view-monthly" class="space-y-5">
+            <!-- 월 선택 필(Pill) 버튼 바 -->
+            <div class="bg-white rounded-2xl p-3 border border-gray-200 shadow-sm">
+                <div id="month-pills" class="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-12 gap-2">
+                    <!-- JS로 1월~12월 버튼 렌더링 -->
+                </div>
+            </div>
+
+            <!-- 선택한 월 헤더 배너 -->
+            <div class="bg-white rounded-2xl px-6 py-4 border border-gray-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <h2 id="current-month-title" class="text-xl font-extrabold text-brand-dark">2027년 1월 통합 체크리스트</h2>
+                        <span id="current-month-phase" class="text-xs font-bold px-2.5 py-1 rounded-full bg-brand-light text-brand-dark">상반기 · 부채 상환 & 독학사 집중기</span>
+                    </div>
+                    <p id="current-month-income-badge" class="text-sm font-semibold text-gray-600 mt-1">
+                        예상 월 수입: <span class="text-brand-dark font-bold">월 305만 원 (본업 270만 + 알바 35만)</span>
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 bg-gray-50 px-4 py-2.5 rounded-xl border border-gray-100">
+                    <div class="text-right">
+                        <p class="text-xs text-gray-500">이달 전체 달성률</p>
+                        <p id="current-month-completion" class="text-lg font-extrabold text-brand-dark">0%</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-full border-4 border-brand-light flex items-center justify-center relative">
+                        <span id="current-month-count" class="text-xs font-bold text-brand-dark">0/0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 좌우 2단 카드 그리드 -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                
+                <!-- [좌측 카드: 월별 지출 & 저축 체크리스트] -->
+                <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/70 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-brand-dark"></span>
+                            <h3 class="text-base font-extrabold text-gray-900">월별 지출 & 저축 체크리스트</h3>
+                        </div>
+                        <span id="finance-summary-pill" class="text-xs font-bold text-brand-dark bg-brand-light px-2.5 py-1 rounded-full">0 / 15 완료</span>
+                    </div>
+
+                    <div class="p-6 space-y-6">
+                        <!-- 1. 고정 지출 체크리스트 (합계 76만 원) -->
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500">1. 고정 소비 (목표 합계 760,000원)</h4>
+                                <span id="fixed-checked-sum" class="text-xs font-semibold text-gray-600">결제 완료: 0원</span>
+                            </div>
+                            <div id="fixed-expense-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <!-- JS 렌더링 -->
+                            </div>
+                        </div>
+
+                        <!-- 2. 변동 지출 한도 트래커 (합계 한도 72만 원) -->
+                        <div class="pt-4 border-t border-gray-100">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500">2. 변동 소비 한도 트래커 (월 한도 720,000원)</h4>
+                                <span id="variable-total-badge" class="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700">잔여 720,000원</span>
+                            </div>
+                            <div id="variable-expense-list" class="space-y-2.5">
+                                <!-- JS 렌더링 -->
+                            </div>
+                        </div>
+
+                        <!-- 3. 기존 저축 및 잉여 자금(상환/비상금) 체크리스트 -->
+                        <div class="pt-4 border-t border-gray-100">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500">3. 기존 저축(55만) & 잉여 자금 집행</h4>
+                                <span id="saving-target-note" class="text-xs font-semibold text-brand-sub">월 157만 원 자산·상환 배정</span>
+                            </div>
+                            <div id="saving-repay-list" class="space-y-2">
+                                <!-- JS 렌더링 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- [우측 카드: 월별 자기계발 & 학습 체크리스트] -->
+                <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/70 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-brand-sub"></span>
+                            <h3 class="text-base font-extrabold text-gray-900">월별 자기계발 & 학습 체크리스트</h3>
+                        </div>
+                        <span id="study-summary-pill" class="text-xs font-bold text-brand-sub bg-purple-50 px-2.5 py-1 rounded-full">0 / 0 완료</span>
+                    </div>
+
+                    <div class="p-6 space-y-6">
+                        <!-- 할 일 체크리스트 목록 -->
+                        <div id="monthly-tasks-list" class="space-y-2.5">
+                            <!-- JS 렌더링 -->
+                        </div>
+
+                        <!-- 새 할 일 추가 폼 -->
+                        <form onsubmit="addMonthlyTask(event)" class="flex gap-2 pt-2">
+                            <input type="text" id="new-task-input" placeholder="이달의 추가 할 일 입력 (예: 주말 모의고사 1회분 풀이)" class="flex-1 text-sm px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-sub focus:bg-white transition">
+                            <button type="submit" class="px-4 py-2.5 bg-brand-dark hover:bg-brand-sub text-white text-xs sm:text-sm font-bold rounded-xl transition shrink-0 shadow-sm">
+                                + 할 일 추가
+                            </button>
+                        </form>
+
+                        <!-- 월간 메모 / 회고 텍스트 영역 -->
+                        <div class="pt-4 border-t border-gray-100">
+                            <div class="flex items-center justify-between mb-2">
+                                <label for="monthly-memo" class="text-xs font-bold uppercase tracking-wider text-gray-500">월간 메모 / 회고 노트</label>
+                                <span class="text-[11px] text-gray-400">입력 즉시 자동 저장</span>
+                            </div>
+                            <textarea id="monthly-memo" rows="4" oninput="saveMonthlyMemo(this.value)" placeholder="이달의 지출 특이사항, 공부 진도 회고, 다음 달 보완할 점을 자유롭게 기록해 보세요." class="w-full text-sm p-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-sub focus:bg-white transition resize-y leading-relaxed"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 탭 2: 독학사 2단계 6과목 & 코세라 PM 트래커 -->
+        <!-- ========================================================= -->
+        <div id="view-bachelor" class="hidden space-y-6">
+            
+            <!-- 상단 안내 및 합격 기준 요약 바 -->
+            <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 text-xs font-bold bg-brand-dark text-white rounded-full">단독 취득 로드맵</span>
+                        <h2 class="text-lg font-extrabold text-gray-900">독학사 2단계 6과목 & 코세라 구글 PM 트래커</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-gray-600 mt-1">
+                        상반기 <strong class="text-brand-dark">독학사 2단계 6과목(30학점, 과목당 60점↑ 합격)</strong> 단독 취득 후, 하반기 <strong class="text-emerald-700">코세라 구글 PM 6개 코스</strong>를 집중 완주합니다.
+                    </p>
+                </div>
+                <div class="flex items-center gap-4 bg-brand-lighter px-4 py-3 rounded-xl border border-purple-100">
+                    <div>
+                        <p class="text-xs text-gray-500">주간 학습 루틴 달성</p>
+                        <p id="weekly-routine-summary" class="text-base font-extrabold text-brand-dark">0 / 40 세션</p>
+                    </div>
+                    <div class="h-8 w-px bg-purple-200"></div>
+                    <div>
+                        <p class="text-xs text-gray-500">합격권(60점↑) 과목</p>
+                        <p id="passing-subjects-count" class="text-base font-extrabold text-emerald-700">0 / 6 과목</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1. 과목별 4단계 진도 매트릭스 테이블 -->
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-base font-extrabold text-gray-900">1. 독학사 2단계 경영학 6과목 진도 매트릭스 & 모의 점수</h3>
+                        <p class="text-xs text-gray-500 mt-0.5">과목명 텍스트를 클릭해 응시 과목명을 변경할 수 있으며, 기출 점수를 입력하면 합격 기준(60점) 여부가 자동 표시됩니다.</p>
+                    </div>
+                    <span id="matrix-total-badge" class="text-xs font-bold text-brand-dark bg-brand-light px-3 py-1 rounded-full self-start sm:self-center">전체 진도 0%</span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-gray-200 bg-gray-50 text-xs font-bold text-gray-600 uppercase">
+                                <th class="py-3.5 px-4 w-12 text-center">No</th>
+                                <th class="py-3.5 px-4 min-w-[180px]">응시 과목명 (클릭 수정)</th>
+                                <th class="py-3.5 px-3 text-center min-w-[95px]">1단계<br><span class="font-normal text-[11px] text-gray-400">요약집 1회독</span></th>
+                                <th class="py-3.5 px-3 text-center min-w-[95px]">2단계<br><span class="font-normal text-[11px] text-gray-400">5개년 기출풀이</span></th>
+                                <th class="py-3.5 px-3 text-center min-w-[95px]">3단계<br><span class="font-normal text-[11px] text-gray-400">오답·빈출 정리</span></th>
+                                <th class="py-3.5 px-3 text-center min-w-[95px]">4단계<br><span class="font-normal text-[11px] text-gray-400">시험 직전 총정리</span></th>
+                                <th class="py-3.5 px-4 text-center min-w-[160px]">모의/기출 평균점수</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bachelor-subjects-tbody" class="divide-y divide-gray-100 text-sm">
+                            <!-- JS 렌더링 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 2. 독학사 시험 일정 & 하반기 코세라 구글 PM Course 1~6 상세 체크리스트 -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- 독학사 2단계 공식 일정 & 학점인정 신청 체크리스트 -->
+                <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/70 flex items-center justify-between">
+                        <div>
+                            <h3 class="text-base font-extrabold text-gray-900">2. 독학사 2단계 시험 일정 & 학점등록</h3>
+                            <p class="text-xs text-gray-500 mt-0.5">합격 후 국가평생교육진흥원 30학점 영구 보존 등록 포함</p>
+                        </div>
+                        <span id="exam-milestone-badge" class="text-xs font-bold text-brand-sub bg-purple-50 px-2.5 py-1 rounded-full">0 / 4 완료</span>
+                    </div>
+                    <div id="exam-milestones-list" class="p-6 space-y-2.5">
+                        <!-- JS 렌더링 -->
+                    </div>
+                </div>
+
+                <!-- 하반기 코세라 구글 PM Course 1~6 상세 체크리스트 -->
+                <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/70 flex items-center justify-between">
+                        <div>
+                            <h3 class="text-base font-extrabold text-gray-900">3. 코세라 구글 PM Course 1~6 상세 트래커</h3>
+                            <p class="text-xs text-gray-500 mt-0.5">6월 알바 종료 후 매월 1개 코스 수료 (월별 체크리스트와 실시간 연동)</p>
+                        </div>
+                        <span id="pm-tracker-badge" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">0 / 6 수료</span>
+                    </div>
+                    <div id="pm-courses-list" class="p-6 space-y-2.5">
+                        <!-- JS 렌더링 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. 상반기 20주(1월 1주 ~ 5월 3주) 주간 공부 체크 그리드 -->
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-base font-extrabold text-gray-900">4. 상반기 20주 평일·주말 보충 공부 루틴 그리드 (1월 1주 ~ 5월 3주)</h3>
+                        <p class="text-xs text-gray-500 mt-0.5">온라인 강의 없이 6과목 전체 합격을 위해 평일 45분 복습과 <strong>주말 보충 학습(토·일 각 3~4시간)</strong> 실행 여부를 체크하세요.</p>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs">
+                        <span class="inline-flex items-center gap-1.5 text-gray-600"><span class="w-2.5 h-2.5 rounded-sm bg-brand-dark"></span>평일 루틴 (45분×5일)</span>
+                        <span class="inline-flex items-center gap-1.5 text-gray-600"><span class="w-2.5 h-2.5 rounded-sm bg-brand-sub"></span>주말 보충 (6~8시간)</span>
+                    </div>
+                </div>
+
+                <div class="p-6">
+                    <div id="weekly-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                        <!-- JS 렌더링 (20주 카드) -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 초기화 확인 모달 (alert/confirm 대체) -->
+    <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-gray-100 space-y-4">
+            <div class="w-11 h-11 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            </div>
+            <div>
+                <h3 class="text-lg font-extrabold text-gray-900">모든 기록을 초기화할까요?</h3>
+                <p class="text-sm text-gray-600 mt-1">체크한 내역, 입력한 지출 금액, 추가한 할 일 및 독학사 점수 기록이 초기 상태로 되돌아갑니다.</p>
+            </div>
+            <div class="flex gap-2 pt-2">
+                <button onclick="closeResetModal()" class="flex-1 py-2.5 px-4 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-bold rounded-xl transition">취소</button>
+                <button onclick="confirmResetData()" class="flex-1 py-2.5 px-4 bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold rounded-xl transition">초기화 실행</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 토스트 알림 컨테이너 -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div id="toast-content" class="bg-gray-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+            <span id="toast-message">알림 메시지</span>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. 초기 기본 데이터 정의
+        // =========================================================================
+        const STORAGE_KEY = 'planner_2027_dashboard_v2';
+
+        const FIXED_EXPENSE_TEMPLATE = [
+            { id: 'rent', label: '월세', amount: 180000 },
+            { id: 'maintenance', label: '관리비', amount: 130000 },
+            { id: 'gas', label: '가스비', amount: 20000 },
+            { id: 'phone', label: '휴대폰 요금', amount: 70000 },
+            { id: 'internet', label: '인터넷 요금', amount: 40000 },
+            { id: 'insurance', label: '보험료 3건', amount: 130000 },
+            { id: 'donation', label: '어린이재단 기부', amount: 10000 },
+            { id: 'transit', label: '대중교통비', amount: 80000 },
+            { id: 'car', label: '차량유지비/주유', amount: 100000 }
+        ];
+
+        const VARIABLE_EXPENSE_TEMPLATE = [
+            { id: 'groceries', label: '식비·생필품', budget: 350000 },
+            { id: 'dining', label: '외식·데이트·술값', budget: 220000 },
+            { id: 'coffee', label: '커피·간식·취미비', budget: 150000 }
+        ];
+
+        // 월별 기본 자기계발/학습 체크리스트 (학점은행제 강의 제거, 독학사 단독 취득 + PM 과정 집중)
+        const DEFAULT_MONTHLY_TASKS = {
+            1: [
+                { id: 'm1_t1', text: '독학사 1~3과목(경영학개론·마케팅원론·조직행동론) 요약집 1회독 완료', tag: 'bachelor', checked: false },
+                { id: 'm1_t2', text: '주말 보충 공부(토·일 각 3~4시간) 루틴 실행', tag: 'bachelor', checked: false },
+                { id: 'm1_t3', text: '고금리 비상금대출(마이너스통장) 우선 상환 시작', tag: 'finance', checked: false }
+            ],
+            2: [
+                { id: 'm2_t1', text: '독학사 4~6과목(경영정보시스템·인적자원관리·회계원리) 요약집 1회독 완료', tag: 'bachelor', checked: false },
+                { id: 'm2_t2', text: '주말 보충 공부 루틴 유지 (6과목 1회독 완주)', tag: 'bachelor', checked: false }
+            ],
+            3: [
+                { id: 'm3_t1', text: '독학사 1~3과목 최근 5개년 기출풀이 및 오답 정리', tag: 'bachelor', checked: false },
+                { id: 'm3_t2', text: '비상금대출 완납 후 청약통장담보대출 원금 상환 전환', tag: 'finance', checked: false }
+            ],
+            4: [
+                { id: 'm4_t1', text: '독학사 2단계 원서접수 완료 (4월 초 접수 기간 확인)', tag: 'bachelor', checked: false },
+                { id: 'm4_t2', text: '독학사 4~6과목 최근 5개년 기출풀이 및 오답 정리', tag: 'bachelor', checked: false }
+            ],
+            5: [
+                { id: 'm5_t1', text: '독학사 6과목 전체 60점 방어 핵심 요약 총정리', tag: 'bachelor', checked: false },
+                { id: 'm5_t2', text: '독학사 2단계 6과목 시험 응시 (5월 중하순 일요일)', tag: 'bachelor', checked: false },
+                { id: 'm5_t3', text: '부채 500만 원 전액 완납 및 알바 종료 선언', tag: 'finance', checked: false }
+            ],
+            6: [
+                { id: 'm6_t1', text: '독학사 2단계 6과목 합격 발표 확인 (30학점 취득 확정)', tag: 'bachelor', checked: false },
+                { id: 'm6_t2', text: '코세라 구글 PM 구독 시작 & Course 1(프로젝트 관리의 기초) 수료', tag: 'pm', pmCourse: 1, checked: false }
+            ],
+            7: [
+                { id: 'm7_t1', text: '국가평생교육진흥원 학점인정 신청 (독학사 30학점 영구 보존 등록)', tag: 'bachelor', checked: false },
+                { id: 'm7_t2', text: '코세라 구글 PM Course 2(프로젝트 시작: 성공적인 착수) 수료', tag: 'pm', pmCourse: 2, checked: false }
+            ],
+            8: [
+                { id: 'm8_t1', text: '코세라 구글 PM Course 3(프로젝트 계획: 모든 요소 통합) 수료', tag: 'pm', pmCourse: 3, checked: false },
+                { id: 'm8_t2', text: '비상금 파킹통장 누적 200만 원 돌파 확인', tag: 'finance', checked: false }
+            ],
+            9: [
+                { id: 'm9_t1', text: '코세라 구글 PM Course 4(프로젝트 실행: 프로젝트 운영) 수료', tag: 'pm', pmCourse: 4, checked: false }
+            ],
+            10: [
+                { id: 'm10_t1', text: '코세라 구글 PM Course 5(애자일 프로젝트 관리) 수료', tag: 'pm', pmCourse: 5, checked: false },
+                { id: 'm10_t2', text: '7월 학점인정 미신청 시 10월 정기 학점인정 신청 완료', tag: 'bachelor', checked: false }
+            ],
+            11: [
+                { id: 'm11_t1', text: '코세라 구글 PM Course 6(캡스톤) 완료 및 구글 PM 수료증 취득', tag: 'pm', pmCourse: 6, checked: false }
+            ],
+            12: [
+                { id: 'm12_t1', text: '비상금 통장 연말 목표액(약 469만 원) 달성 확인', tag: 'finance', checked: false },
+                { id: 'm12_t2', text: '2027년 재무·독학사·PM 3대 목표 연말 결산 회고', tag: 'general', checked: false }
+            ]
+        };
+
+        const DEFAULT_SUBJECTS = [
+            { id: 'sub1', name: '경영학개론', steps: [false, false, false, false], score: '' },
+            { id: 'sub2', name: '마케팅원론', steps: [false, false, false, false], score: '' },
+            { id: 'sub3', name: '조직행동론', steps: [false, false, false, false], score: '' },
+            { id: 'sub4', name: '경영정보시스템', steps: [false, false, false, false], score: '' },
+            { id: 'sub5', name: '인적자원관리', steps: [false, false, false, false], score: '' },
+            { id: 'sub6', name: '회계원리', steps: [false, false, false, false], score: '' }
+        ];
+
+        const EXAM_MILESTONES_META = [
+            { id: 'em1', period: '4월 초', title: '독학사 2단계 6과목 인터넷 원서접수 완료' },
+            { id: 'em2', period: '5월 중하순', title: '독학사 2단계 시험 응시 (과목당 60점 이상 합격)' },
+            { id: 'em3', period: '6월 중순', title: '독학사 2단계 합격 발표 및 성적표 확인 (총 30학점)' },
+            { id: 'em4', period: '7월 / 10월', title: '국가평생교육진흥원 학점인정 신청 (취득 30학점 영구 등록)' }
+        ];
+
+        const PM_COURSES_META = [
+            { course: 1, month: 6, title: 'Course 1. 프로젝트 관리의 기초 (Foundations of Project Management)' },
+            { course: 2, month: 7, title: 'Course 2. 프로젝트 시작: 성공적인 착수 (Project Initiation)' },
+            { course: 3, month: 8, title: 'Course 3. 프로젝트 계획: 모든 요소 통합 (Project Planning)' },
+            { course: 4, month: 9, title: 'Course 4. 프로젝트 실행: 프로젝트 운영 (Project Execution)' },
+            { course: 5, month: 10, title: 'Course 5. 애자일 프로젝트 관리 (Agile Project Management)' },
+            { course: 6, month: 11, title: 'Course 6. 캡스톤: 실제 프로젝트 적용 및 수료증 취득 (Capstone)' }
+        ];
+
+        const WEEKLY_SCHEDULE_META = [
+            { week: 1, label: '1월 1주', focus: '1~3과목 요약집 1회독 시작' },
+            { week: 2, label: '1월 2주', focus: '경영학개론 요약 정리' },
+            { week: 3, label: '1월 3주', focus: '마케팅원론 요약 정리' },
+            { week: 4, label: '1월 4주', focus: '조직행동론 1회독 완료' },
+            { week: 5, label: '2월 1주', focus: '4~6과목 요약집 1회독 시작' },
+            { week: 6, label: '2월 2주', focus: '경영정보시스템 요약 정리' },
+            { week: 7, label: '2월 3주', focus: '인적자원관리 요약 정리' },
+            { week: 8, label: '2월 4주', focus: '회계원리 1회독 완료' },
+            { week: 9, label: '3월 1주', focus: '경영학개론 기출 5개년 풀이' },
+            { week: 10, label: '3월 2주', focus: '마케팅원론 기출 5개년 풀이' },
+            { week: 11, label: '3월 3주', focus: '조직행동론 기출 5개년 풀이' },
+            { week: 12, label: '3월 4주', focus: '1~3과목 오답·빈출 1차 점검' },
+            { week: 13, label: '4월 1주', focus: '원서접수 & 경영정보 기출' },
+            { week: 14, label: '4월 2주', focus: '인적자원관리 기출 5개년 풀이' },
+            { week: 15, label: '4월 3주', focus: '회계원리 기출 5개년 풀이' },
+            { week: 16, label: '4월 4주', focus: '전 과목 오답·빈출 정리 돌입' },
+            { week: 17, label: '4월 5주', focus: '취약 단원 집중 보완' },
+            { week: 18, label: '5월 1주', focus: '실전 모의고사 & 시간배분' },
+            { week: 19, label: '5월 2주', focus: '6과목 핵심 요약 총정리' },
+            { week: 20, label: '5월 3주', focus: '시험 직전 최종 점검 & 응시' }
+        ];
+
+        function createInitialState() {
+            const months = {};
+            for (let m = 1; m <= 12; m++) {
+                const fixed = {};
+                FIXED_EXPENSE_TEMPLATE.forEach(item => { fixed[item.id] = false; });
+
+                const variable = {};
+                VARIABLE_EXPENSE_TEMPLATE.forEach(item => {
+                    variable[item.id] = { checked: false, actual: '' };
+                });
+
+                const savings = {
+                    youth_saving: false,
+                    housing_sub: false
+                };
+                if (m <= 5) {
+                    savings.debt_repay = false;
+                } else {
+                    savings.emergency_fund = false;
+                }
+
+                months[m] = {
+                    fixed,
+                    variable,
+                    savings,
+                    tasks: JSON.parse(JSON.stringify(DEFAULT_MONTHLY_TASKS[m])),
+                    memo: ''
+                };
+            }
+
+            const weeks = {};
+            for (let w = 1; w <= 20; w++) {
+                weeks[w] = { weekday: false, weekend: false };
+            }
+
+            const examMilestones = {};
+            EXAM_MILESTONES_META.forEach(em => { examMilestones[em.id] = false; });
+
+            return {
+                activeTab: 'monthly',
+                selectedMonth: 1,
+                months,
+                bachelor: {
+                    subjects: JSON.parse(JSON.stringify(DEFAULT_SUBJECTS)),
+                    weeks,
+                    examMilestones
+                }
+            };
+        }
+
+        // =========================================================================
+        // 2. 상태 관리 및 localStorage 연동
+        // =========================================================================
+        let appState = loadState();
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    const base = createInitialState();
+                    return {
+                        ...base,
+                        ...parsed,
+                        months: { ...base.months, ...(parsed.months || {}) },
+                        bachelor: {
+                            subjects: parsed.bachelor?.subjects || base.bachelor.subjects,
+                            weeks: { ...base.bachelor.weeks, ...(parsed.bachelor?.weeks || {}) },
+                            examMilestones: { ...base.bachelor.examMilestones, ...(parsed.bachelor?.examMilestones || {}) }
+                        }
+                    };
+                }
+            } catch (e) {
+                console.error('Failed to load state from localStorage:', e);
+            }
+            return createInitialState();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                flashSaveIndicator();
+            } catch (e) {
+                console.error('Failed to save state:', e);
+            }
+            updateTopKPIs();
+        }
+
+        function flashSaveIndicator() {
+            const el = document.getElementById('save-indicator');
+            if (!el) return;
+            el.classList.remove('opacity-60');
+            el.classList.add('opacity-100');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 2600);
+        }
+
+        function formatKRW(num) {
+            return Number(num || 0).toLocaleString('ko-KR') + '원';
+        }
+
+        // =========================================================================
+        // 3. 상단 3대 핵심 목표 KPI 계산 및 렌더링
+        // =========================================================================
+        function updateTopKPIs() {
+            // 1. 부채 500만 원 상환 진행률 (1~5월 debt_repay 체크 기준) & 하반기 비상금 누적액
+            let repaidMonths = 0;
+            for (let m = 1; m <= 5; m++) {
+                if (appState.months[m]?.savings?.debt_repay) {
+                    repaidMonths++;
+                }
+            }
+            let emergencyMonths = 0;
+            for (let m = 6; m <= 12; m++) {
+                if (appState.months[m]?.savings?.emergency_fund) {
+                    emergencyMonths++;
+                }
+            }
+
+            const repaidPrincipal = repaidMonths * 1000000;
+            const remainingDebt = Math.max(0, 5000000 - repaidPrincipal);
+            const debtPct = Math.round((repaidPrincipal / 5000000) * 100);
+            const emergencySaved = emergencyMonths * 670000;
+
+            document.getElementById('kpi-debt-pct').textContent = `${debtPct}%`;
+            document.getElementById('kpi-debt-detail').textContent = `상환 ${formatKRW(repaidPrincipal)} / 잔액 ${formatKRW(remainingDebt)}`;
+            document.getElementById('kpi-debt-bar').style.width = `${debtPct}%`;
+            document.getElementById('kpi-debt-sub').textContent = debtPct === 100
+                ? `부채 완납 완료! · 하반기 비상금 누적 ${formatKRW(emergencySaved)}`
+                : `1~5월 ${repaidMonths}/5회 상환 · 하반기 비상금 누적 ${formatKRW(emergencySaved)}`;
+
+            // 2. 독학사 2단계 (경영학 6과목) 준비율 (6과목 * 4단계 = 24단계)
+            let completedSteps = 0;
+            const totalSteps = appState.bachelor.subjects.length * 4;
+            appState.bachelor.subjects.forEach(sub => {
+                sub.steps.forEach(st => { if (st) completedSteps++; });
+            });
+            const bachelorPct = Math.round((completedSteps / totalSteps) * 100);
+
+            document.getElementById('kpi-bachelor-pct').textContent = `${bachelorPct}%`;
+            document.getElementById('kpi-bachelor-detail').textContent = `단계 완료 ${completedSteps} / ${totalSteps}단계`;
+            document.getElementById('kpi-bachelor-bar').style.width = `${bachelorPct}%`;
+
+            // 3. 코세라 구글 PM 과정 진행률 (Course 1~6 체크 여부)
+            let pmDone = 0;
+            for (let m = 1; m <= 12; m++) {
+                (appState.months[m]?.tasks || []).forEach(t => {
+                    if (t.tag === 'pm' && t.checked) {
+                        pmDone++;
+                    }
+                });
+            }
+            const pmTotal = 6;
+            const pmClamped = Math.min(pmDone, pmTotal);
+            const pmPct = Math.round((pmClamped / pmTotal) * 100);
+            document.getElementById('kpi-pm-count').textContent = `${pmClamped} / ${pmTotal}`;
+            document.getElementById('kpi-pm-bar').style.width = `${pmPct}%`;
+            document.getElementById('kpi-pm-detail').textContent = pmClamped === 6
+                ? '수료증 취득 완료! (6/6 코스 완주)'
+                : pmClamped === 0
+                    ? '상태: 상반기 보류 · 하반기 수강 대기 (6~11월)'
+                    : `진행 중: ${pmClamped}개 코스 완료 (${pmPct}%)`;
+        }
+
+        // =========================================================================
+        // 4. 탭 전환 로직
+        // =========================================================================
+        function switchTab(tabName) {
+            appState.activeTab = tabName;
+            saveState();
+
+            const btnMonthly = document.getElementById('tab-btn-monthly');
+            const btnBachelor = document.getElementById('tab-btn-bachelor');
+            const viewMonthly = document.getElementById('view-monthly');
+            const viewBachelor = document.getElementById('view-bachelor');
+
+            if (tabName === 'monthly') {
+                btnMonthly.className = 'flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 bg-brand-dark text-white shadow-sm';
+                btnBachelor.className = 'flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 text-gray-600 hover:bg-gray-100';
+                viewMonthly.classList.remove('hidden');
+                viewBachelor.classList.add('hidden');
+                renderMonthlyView();
+            } else {
+                btnBachelor.className = 'flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 bg-brand-dark text-white shadow-sm';
+                btnMonthly.className = 'flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 text-gray-600 hover:bg-gray-100';
+                viewBachelor.classList.remove('hidden');
+                viewMonthly.classList.add('hidden');
+                renderBachelorView();
+            }
+        }
+
+        // =========================================================================
+        // 5. 탭 1: 월별 통합 체크리스트 렌더링 & 인터랙션
+        // =========================================================================
+        function getMonthCompletionStats(month) {
+            const mData = appState.months[month];
+            let total = 0;
+            let done = 0;
+
+            // 고정지출 9개
+            FIXED_EXPENSE_TEMPLATE.forEach(item => {
+                total++;
+                if (mData.fixed[item.id]) done++;
+            });
+
+            // 변동지출 3개
+            VARIABLE_EXPENSE_TEMPLATE.forEach(item => {
+                total++;
+                if (mData.variable[item.id]?.checked) done++;
+            });
+
+            // 저축/상환 3개
+            Object.keys(mData.savings).forEach(k => {
+                total++;
+                if (mData.savings[k]) done++;
+            });
+
+            // 자기계발 태스크
+            mData.tasks.forEach(t => {
+                total++;
+                if (t.checked) done++;
+            });
+
+            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+            return { total, done, pct };
+        }
+
+        function renderMonthPills() {
+            const container = document.getElementById('month-pills');
+            container.innerHTML = '';
+
+            for (let m = 1; m <= 12; m++) {
+                const isSelected = appState.selectedMonth === m;
+                const { pct } = getMonthCompletionStats(m);
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectMonth(m);
+                btn.className = isSelected
+                    ? 'py-2 px-2.5 rounded-xl bg-brand-dark text-white font-bold text-xs sm:text-sm flex flex-col items-center justify-center gap-1 shadow-sm transition'
+                    : 'py-2 px-2.5 rounded-xl bg-gray-50 hover:bg-purple-50 text-gray-700 font-semibold text-xs sm:text-sm flex flex-col items-center justify-center gap-1 border border-gray-100 transition';
+
+                const badgeClass = isSelected
+                    ? 'bg-white/20 text-white'
+                    : pct === 100
+                        ? 'bg-emerald-100 text-emerald-700'
+                        : pct > 0
+                            ? 'bg-purple-100 text-brand-dark'
+                            : 'bg-gray-200/70 text-gray-500';
+
+                btn.innerHTML = `
+                    <span>${m}월</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.2 rounded-full ${badgeClass}">${pct}%</span>
+                `;
+                container.appendChild(btn);
+            }
+        }
+
+        function selectMonth(m) {
+            appState.selectedMonth = m;
+            saveState();
+            renderMonthlyView();
+        }
+
+        function renderMonthlyView() {
+            const m = appState.selectedMonth;
+            const mData = appState.months[m];
+
+            renderMonthPills();
+
+            // 상단 배너 업데이트
+            document.getElementById('current-month-title').textContent = `2027년 ${m}월 통합 체크리스트`;
+            const phaseEl = document.getElementById('current-month-phase');
+            const incomeEl = document.getElementById('current-month-income-badge');
+
+            if (m <= 5) {
+                phaseEl.textContent = '상반기 · 부채 상환 & 독학사 집중기';
+                phaseEl.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-brand-light text-brand-dark';
+                incomeEl.innerHTML = `예상 월 수입: <span class="text-brand-dark font-bold">월 305만 원 (본업 270만 + 알바 35만)</span>`;
+            } else {
+                phaseEl.textContent = '하반기 · 알바 종료 · 비상금 & PM 완주기';
+                phaseEl.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700';
+                incomeEl.innerHTML = `예상 월 수입: <span class="text-emerald-700 font-bold">월 270만 원 (알바 종료)</span>`;
+            }
+
+            const stats = getMonthCompletionStats(m);
+            document.getElementById('current-month-completion').textContent = `${stats.pct}%`;
+            document.getElementById('current-month-count').textContent = `${stats.done}/${stats.total}`;
+
+            // 1. 고정 지출 리스트 렌더링
+            const fixedContainer = document.getElementById('fixed-expense-list');
+            fixedContainer.innerHTML = '';
+            let fixedCheckedAmount = 0;
+            let financeDone = 0;
+            let financeTotal = 0;
+
+            FIXED_EXPENSE_TEMPLATE.forEach(item => {
+                financeTotal++;
+                const isChecked = !!mData.fixed[item.id];
+                if (isChecked) {
+                    fixedCheckedAmount += item.amount;
+                    financeDone++;
+                }
+
+                const label = document.createElement('label');
+                label.className = `flex items-center justify-between p-2.5 rounded-xl border cursor-pointer transition ${
+                    isChecked ? 'bg-purple-50/60 border-purple-200' : 'bg-white border-gray-200 hover:bg-gray-50'
+                }`;
+                label.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <input type="checkbox" class="custom-checkbox" ${isChecked ? 'checked' : ''} onchange="toggleFixedExpense('${item.id}', this.checked)">
+                        <span class="text-xs sm:text-sm font-medium truncate ${isChecked ? 'line-through text-gray-400' : 'text-gray-800'}">${item.label}</span>
+                    </div>
+                    <span class="text-xs font-bold shrink-0 ml-2 ${isChecked ? 'text-gray-400' : 'text-gray-700'}">${formatKRW(item.amount)}</span>
+                `;
+                fixedContainer.appendChild(label);
+            });
+            document.getElementById('fixed-checked-sum').textContent = `결제 완료: ${formatKRW(fixedCheckedAmount)}`;
+
+            // 2. 변동 지출 한도 트래커 렌더링
+            const varContainer = document.getElementById('variable-expense-list');
+            varContainer.innerHTML = '';
+            let totalVarBudget = 720000;
+            let totalVarActual = 0;
+
+            VARIABLE_EXPENSE_TEMPLATE.forEach(item => {
+                financeTotal++;
+                const entry = mData.variable[item.id] || { checked: false, actual: '' };
+                if (entry.checked) financeDone++;
+                const actualNum = entry.actual !== '' ? Number(entry.actual) : 0;
+                totalVarActual += actualNum;
+
+                const diff = item.budget - actualNum;
+                let statusBadge = '';
+                if (entry.actual === '') {
+                    statusBadge = `<span class="text-[11px] font-semibold text-gray-400 bg-gray-100 px-2 py-0.5 rounded-md">미입력</span>`;
+                } else if (diff >= 0) {
+                    statusBadge = `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">잔여 ${formatKRW(diff)}</span>`;
+                } else {
+                    statusBadge = `<span class="text-[11px] font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md">초과 +${formatKRW(Math.abs(diff))}</span>`;
+                }
+
+                const row = document.createElement('div');
+                row.className = `p-3 rounded-xl border transition ${
+                    entry.checked ? 'bg-gray-50 border-gray-200' : 'bg-white border-gray-200'
+                }`;
+                row.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label class="flex items-center gap-2.5 cursor-pointer">
+                            <input type="checkbox" class="custom-checkbox" ${entry.checked ? 'checked' : ''} onchange="toggleVariableCheck('${item.id}', this.checked)">
+                            <div>
+                                <span class="text-xs sm:text-sm font-bold ${entry.checked ? 'line-through text-gray-400' : 'text-gray-800'}">${item.label}</span>
+                                <span class="text-[11px] text-gray-400 block">목표 한도 ${formatKRW(item.budget)}</span>
+                            </div>
+                        </label>
+                        <div class="flex items-center gap-2 ml-auto">
+                            ${statusBadge}
+                            <div class="relative w-28 sm:w-32">
+                                <input type="number" min="0" step="1000" value="${entry.actual}" placeholder="실사용액"
+                                    onchange="updateVariableActual('${item.id}', this.value)"
+                                    onblur="updateVariableActual('${item.id}', this.value)"
+                                    class="w-full text-right text-xs sm:text-sm font-bold pr-6 pl-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-sub focus:bg-white">
+                                <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] text-gray-400 pointer-events-none">원</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                varContainer.appendChild(row);
+            });
+
+            const totalVarDiff = totalVarBudget - totalVarActual;
+            const totalVarBadge = document.getElementById('variable-total-badge');
+            if (totalVarDiff >= 0) {
+                totalVarBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700';
+                totalVarBadge.textContent = `총 잔여 ${formatKRW(totalVarDiff)}`;
+            } else {
+                totalVarBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-md bg-rose-50 text-rose-700';
+                totalVarBadge.textContent = `한도 초과 +${formatKRW(Math.abs(totalVarDiff))}`;
+            }
+
+            // 3. 저축 및 부채 상환 리스트 렌더링
+            const savingContainer = document.getElementById('saving-repay-list');
+            savingContainer.innerHTML = '';
+
+            const savingItems = [
+                { key: 'youth_saving', label: '청년저축 적립', amount: 500000, highlight: false },
+                { key: 'housing_sub', label: '주택청약 납입', amount: 50000, highlight: false }
+            ];
+
+            if (m <= 5) {
+                savingItems.push({
+                    key: 'debt_repay',
+                    label: '부채 상환 (원금 100만 + 이자 2만)',
+                    amount: 1020000,
+                    highlight: true
+                });
+                document.getElementById('saving-target-note').textContent = '월 157만 원 자산·상환 배정';
+            } else {
+                savingItems.push({
+                    key: 'emergency_fund',
+                    label: '비상금 통장 저축 (파킹통장)',
+                    amount: 670000,
+                    highlight: true
+                });
+                document.getElementById('saving-target-note').textContent = '월 122만 원 저축 배정';
+            }
+
+            savingItems.forEach(item => {
+                financeTotal++;
+                const isChecked = !!mData.savings[item.key];
+                if (isChecked) financeDone++;
+
+                const label = document.createElement('label');
+                label.className = `flex items-center justify-between p-3 rounded-xl border cursor-pointer transition ${
+                    item.highlight
+                        ? (isChecked ? 'bg-brand-dark text-white border-brand-dark' : 'bg-brand-lighter border-purple-200 hover:bg-purple-100/70')
+                        : (isChecked ? 'bg-purple-50/60 border-purple-200' : 'bg-white border-gray-200 hover:bg-gray-50')
+                }`;
+
+                const textClass = item.highlight
+                    ? (isChecked ? 'text-white font-bold' : 'text-brand-dark font-bold')
+                    : (isChecked ? 'line-through text-gray-400 font-medium' : 'text-gray-800 font-semibold');
+
+                const amountClass = item.highlight
+                    ? (isChecked ? 'text-purple-100 font-extrabold' : 'text-brand-dark font-extrabold')
+                    : (isChecked ? 'text-gray-400 font-bold' : 'text-gray-700 font-bold');
+
+                label.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <input type="checkbox" class="custom-checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSavingItem('${item.key}', this.checked)">
+                        <span class="text-xs sm:text-sm ${textClass}">${item.label}</span>
+                    </div>
+                    <span class="text-xs sm:text-sm ${amountClass}">${formatKRW(item.amount)}</span>
+                `;
+                savingContainer.appendChild(label);
+            });
+
+            document.getElementById('finance-summary-pill').textContent = `${financeDone} / ${financeTotal} 완료`;
+
+            // 4. 우측 카드: 자기계발 & 학습 체크리스트 렌더링
+            const tasksContainer = document.getElementById('monthly-tasks-list');
+            tasksContainer.innerHTML = '';
+            let taskDone = 0;
+
+            const tagMeta = {
+                bachelor: { label: '독학사 2단계', cls: 'bg-purple-100 text-brand-dark' },
+                pm: { label: '구글 PM', cls: 'bg-emerald-100 text-emerald-700' },
+                finance: { label: '재무목표', cls: 'bg-amber-100 text-amber-800' },
+                general: { label: '개인목표', cls: 'bg-gray-100 text-gray-600' }
+            };
+
+            mData.tasks.forEach((task, idx) => {
+                if (task.checked) taskDone++;
+                const meta = tagMeta[task.tag] || tagMeta.general;
+
+                const row = document.createElement('div');
+                row.className = `flex items-start justify-between gap-2 p-3 rounded-xl border transition group ${
+                    task.checked ? 'bg-gray-50 border-gray-200' : 'bg-white border-gray-200 hover:border-purple-300'
+                }`;
+                row.innerHTML = `
+                    <label class="flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
+                        <input type="checkbox" class="custom-checkbox mt-0.5" ${task.checked ? 'checked' : ''} onchange="toggleMonthlyTask(${idx}, this.checked)">
+                        <div class="flex-1 min-w-0">
+                            <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-md mb-1 ${meta.cls}">${meta.label}</span>
+                            <p class="text-xs sm:text-sm leading-snug break-keep ${task.checked ? 'line-through text-gray-400' : 'text-gray-800 font-medium'}">${escapeHTML(task.text)}</p>
+                        </div>
+                    </label>
+                    <button type="button" onclick="deleteMonthlyTask(${idx})" class="p-1 text-gray-300 hover:text-rose-500 rounded-lg transition shrink-0" title="항목 삭제">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                `;
+                tasksContainer.appendChild(row);
+            });
+
+            document.getElementById('study-summary-pill').textContent = `${taskDone} / ${mData.tasks.length} 완료`;
+            document.getElementById('monthly-memo').value = mData.memo || '';
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // 월별 지출/저축/할일 핸들러
+        function toggleFixedExpense(id, checked) {
+            appState.months[appState.selectedMonth].fixed[id] = checked;
+            saveState();
+            renderMonthlyView();
+        }
+
+        function toggleVariableCheck(id, checked) {
+            appState.months[appState.selectedMonth].variable[id].checked = checked;
+            saveState();
+            renderMonthlyView();
+        }
+
+        function updateVariableActual(id, val) {
+            const cleaned = val === '' ? '' : Math.max(0, parseInt(val, 10) || 0);
+            appState.months[appState.selectedMonth].variable[id].actual = cleaned;
+            saveState();
+            renderMonthlyView();
+        }
+
+        function toggleSavingItem(key, checked) {
+            appState.months[appState.selectedMonth].savings[key] = checked;
+            saveState();
+            renderMonthlyView();
+            if (key === 'debt_repay' && checked) {
+                showToast(`${appState.selectedMonth}월 부채 상환(102만 원) 체크 완료!`);
+            }
+        }
+
+        function toggleMonthlyTask(idx, checked) {
+            appState.months[appState.selectedMonth].tasks[idx].checked = checked;
+            saveState();
+            renderMonthlyView();
+        }
+
+        function addMonthlyTask(e) {
+            e.preventDefault();
+            const input = document.getElementById('new-task-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            appState.months[appState.selectedMonth].tasks.push({
+                id: 'custom_' + Date.now(),
+                text,
+                tag: 'general',
+                checked: false
+            });
+            input.value = '';
+            saveState();
+            renderMonthlyView();
+            showToast('새 할 일이 추가되었습니다.');
+        }
+
+        function deleteMonthlyTask(idx) {
+            appState.months[appState.selectedMonth].tasks.splice(idx, 1);
+            saveState();
+            renderMonthlyView();
+        }
+
+        function saveMonthlyMemo(val) {
+            appState.months[appState.selectedMonth].memo = val;
+            saveState();
+        }
+
+        // =========================================================================
+        // 6. 탭 2: 독학사 2단계 (경영학 6과목) 집중 트래커 렌더링 & 인터랙션
+        // =========================================================================
+        function renderBachelorView() {
+            const tbody = document.getElementById('bachelor-subjects-tbody');
+            tbody.innerHTML = '';
+
+            let totalSteps = 0;
+            let doneSteps = 0;
+            let passingCount = 0;
+
+            appState.bachelor.subjects.forEach((sub, sIdx) => {
+                sub.steps.forEach(st => {
+                    totalSteps++;
+                    if (st) doneSteps++;
+                });
+
+                const hasScore = sub.score !== '' && sub.score !== null && !isNaN(Number(sub.score));
+                const scoreNum = hasScore ? Number(sub.score) : null;
+                const isPassing = hasScore && scoreNum >= 60;
+                if (isPassing) passingCount++;
+
+                let scoreBadge = `<span class="text-[11px] font-semibold text-gray-400 bg-gray-100 px-2 py-0.5 rounded-md">미응시</span>`;
+                if (hasScore) {
+                    if (isPassing) {
+                        scoreBadge = `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">합격권 (60↑)</span>`;
+                    } else {
+                        scoreBadge = `<span class="text-[11px] font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md">보완 필요</span>`;
+                    }
+                }
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-purple-50/30 transition';
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4 text-center font-bold text-gray-400">${sIdx + 1}</td>
+                    <td class="py-3.5 px-4">
+                        <input type="text" value="${escapeHTML(sub.name)}"
+                            onchange="updateSubjectName(${sIdx}, this.value)"
+                            aria-label="과목 ${sIdx + 1} 이름 수정"
+                            class="w-full font-bold text-gray-900 bg-transparent hover:bg-gray-100 focus:bg-white px-2 py-1 rounded-lg border border-transparent focus:border-brand-sub focus:outline-none transition">
+                    </td>
+                    ${[0, 1, 2, 3].map(stepIdx => `
+                        <td class="py-3.5 px-3 text-center">
+                            <input type="checkbox" class="custom-checkbox" ${sub.steps[stepIdx] ? 'checked' : ''}
+                                onchange="toggleSubjectStep(${sIdx}, ${stepIdx}, this.checked)">
+                        </td>
+                    `).join('')}
+                    <td class="py-3.5 px-4">
+                        <div class="flex items-center justify-center gap-2">
+                            <div class="relative w-20">
+                                <input type="number" min="0" max="100" value="${sub.score}" placeholder="점수"
+                                    onchange="updateSubjectScore(${sIdx}, this.value)"
+                                    class="w-full text-center text-xs font-bold pr-5 pl-2 py-1.5 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-sub focus:bg-white">
+                                <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">점</span>
+                            </div>
+                            ${scoreBadge}
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const matrixPct = Math.round((doneSteps / totalSteps) * 100);
+            document.getElementById('matrix-total-badge').textContent = `전체 진도 ${matrixPct}% (${doneSteps}/${totalSteps})`;
+            document.getElementById('passing-subjects-count').textContent = `${passingCount} / 6 과목`;
+
+            // 2. 독학사 2단계 공식 일정 & 학점등록 체크리스트 렌더링
+            const emContainer = document.getElementById('exam-milestones-list');
+            emContainer.innerHTML = '';
+            let emDone = 0;
+
+            EXAM_MILESTONES_META.forEach(em => {
+                const isChecked = !!appState.bachelor.examMilestones?.[em.id];
+                if (isChecked) emDone++;
+
+                const label = document.createElement('label');
+                label.className = `flex items-center justify-between gap-3 p-3 rounded-xl border cursor-pointer transition ${
+                    isChecked ? 'bg-purple-50/70 border-purple-200' : 'bg-white border-gray-200 hover:bg-gray-50'
+                }`;
+                label.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <input type="checkbox" class="custom-checkbox" ${isChecked ? 'checked' : ''}
+                            onchange="toggleExamMilestone('${em.id}', this.checked)">
+                        <span class="text-xs sm:text-sm font-medium ${isChecked ? 'line-through text-gray-400' : 'text-gray-800'}">${em.title}</span>
+                    </div>
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full shrink-0 ${
+                        isChecked ? 'bg-gray-200 text-gray-500' : 'bg-brand-light text-brand-dark'
+                    }">${em.period}</span>
+                `;
+                emContainer.appendChild(label);
+            });
+            document.getElementById('exam-milestone-badge').textContent = `${emDone} / ${EXAM_MILESTONES_META.length} 완료`;
+
+            // 3. 코세라 구글 PM Course 1~6 상세 트래커 렌더링 (월별 태스크와 양방향 동기화)
+            const pmContainer = document.getElementById('pm-courses-list');
+            pmContainer.innerHTML = '';
+            let pmCompletedCount = 0;
+
+            PM_COURSES_META.forEach(item => {
+                const monthTasks = appState.months[item.month]?.tasks || [];
+                const pmTask = monthTasks.find(t => t.pmCourse === item.course);
+                const isChecked = pmTask ? !!pmTask.checked : false;
+                if (isChecked) pmCompletedCount++;
+
+                const label = document.createElement('label');
+                label.className = `flex items-center justify-between gap-3 p-3 rounded-xl border cursor-pointer transition ${
+                    isChecked ? 'bg-emerald-50/70 border-emerald-200' : 'bg-white border-gray-200 hover:bg-gray-50'
+                }`;
+                label.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <input type="checkbox" class="custom-checkbox" ${isChecked ? 'checked' : ''}
+                            onchange="togglePmCourseFromTracker(${item.month}, ${item.course}, this.checked)">
+                        <span class="text-xs sm:text-sm font-medium truncate ${isChecked ? 'line-through text-gray-400' : 'text-gray-800'}" title="${item.title}">${item.title}</span>
+                    </div>
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full shrink-0 ${
+                        isChecked ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700'
+                    }">${item.month}월 목표</span>
+                `;
+                pmContainer.appendChild(label);
+            });
+            document.getElementById('pm-tracker-badge').textContent = `${pmCompletedCount} / 6 수료`;
+
+            // 4. 20주 주간 공부 체크 그리드 렌더링
+            const gridContainer = document.getElementById('weekly-grid-container');
+            gridContainer.innerHTML = '';
+            let weeklyDoneSessions = 0;
+
+            WEEKLY_SCHEDULE_META.forEach(item => {
+                const wState = appState.bachelor.weeks[item.week] || { weekday: false, weekend: false };
+                if (wState.weekday) weeklyDoneSessions++;
+                if (wState.weekend) weeklyDoneSessions++;
+
+                const bothDone = wState.weekday && wState.weekend;
+                const card = document.createElement('div');
+                card.className = `p-3.5 rounded-xl border transition ${
+                    bothDone
+                        ? 'bg-brand-lighter border-purple-300'
+                        : 'bg-white border-gray-200 hover:border-gray-300'
+                }`;
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-extrabold ${bothDone ? 'text-brand-dark' : 'text-gray-800'}">${item.week}주차 · ${item.label}</span>
+                        ${bothDone ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-dark text-white">완료</span>' : ''}
+                    </div>
+                    <p class="text-[11px] text-gray-500 mb-3 truncate" title="${item.focus}">${item.focus}</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="flex items-center gap-1.5 p-2 rounded-lg border cursor-pointer text-xs transition ${
+                            wState.weekday ? 'bg-purple-100/80 border-purple-300 text-brand-dark font-bold' : 'bg-gray-50 border-gray-200 text-gray-600'
+                        }">
+                            <input type="checkbox" class="custom-checkbox !w-4 !h-4" ${wState.weekday ? 'checked' : ''}
+                                onchange="toggleWeeklyRoutine(${item.week}, 'weekday', this.checked)">
+                            <span>평일 루틴</span>
+                        </label>
+                        <label class="flex items-center gap-1.5 p-2 rounded-lg border cursor-pointer text-xs transition ${
+                            wState.weekend ? 'bg-purple-100/80 border-purple-300 text-brand-sub font-bold' : 'bg-gray-50 border-gray-200 text-gray-600'
+                        }">
+                            <input type="checkbox" class="custom-checkbox !w-4 !h-4" ${wState.weekend ? 'checked' : ''}
+                                onchange="toggleWeeklyRoutine(${item.week}, 'weekend', this.checked)">
+                            <span>주말 보충</span>
+                        </label>
+                    </div>
+                `;
+                gridContainer.appendChild(card);
+            });
+
+            document.getElementById('weekly-routine-summary').textContent = `${weeklyDoneSessions} / 40 세션`;
+        }
+
+        function updateSubjectName(sIdx, newName) {
+            const trimmed = newName.trim();
+            if (trimmed) {
+                appState.bachelor.subjects[sIdx].name = trimmed;
+                saveState();
+                showToast('과목명이 수정되었습니다.');
+            }
+            renderBachelorView();
+        }
+
+        function toggleSubjectStep(sIdx, stepIdx, checked) {
+            appState.bachelor.subjects[sIdx].steps[stepIdx] = checked;
+            saveState();
+            renderBachelorView();
+        }
+
+        function updateSubjectScore(sIdx, val) {
+            if (val === '') {
+                appState.bachelor.subjects[sIdx].score = '';
+            } else {
+                const clamped = Math.max(0, Math.min(100, Number(val) || 0));
+                appState.bachelor.subjects[sIdx].score = clamped;
+            }
+            saveState();
+            renderBachelorView();
+        }
+
+        function toggleWeeklyRoutine(weekNum, type, checked) {
+            appState.bachelor.weeks[weekNum][type] = checked;
+            saveState();
+            renderBachelorView();
+        }
+
+        function toggleExamMilestone(id, checked) {
+            if (!appState.bachelor.examMilestones) {
+                appState.bachelor.examMilestones = {};
+            }
+            appState.bachelor.examMilestones[id] = checked;
+            saveState();
+            renderBachelorView();
+        }
+
+        function togglePmCourseFromTracker(month, courseNum, checked) {
+            const tasks = appState.months[month]?.tasks || [];
+            const target = tasks.find(t => t.pmCourse === courseNum);
+            if (target) {
+                target.checked = checked;
+            }
+            saveState();
+            renderBachelorView();
+            if (checked) {
+                showToast(`코세라 구글 PM Course ${courseNum} 완료 체크!`);
+            }
+        }
+
+        // =========================================================================
+        // 7. JSON 백업 / 복원 / 초기화 모달
+        // =========================================================================
+        function exportData() {
+            try {
+                const dataStr = JSON.stringify(appState, null, 2);
+                const blob = new Blob([dataStr], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                const dateTag = new Date().toISOString().slice(0, 10);
+                a.href = url;
+                a.download = `2027_목표_체크리스트_백업_${dateTag}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('JSON 백업 파일이 다운로드되었습니다.');
+            } catch (e) {
+                showToast('백업 파일 생성 중 오류가 발생했습니다.');
+            }
+        }
+
+        function importData(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (!imported.months || !imported.bachelor) {
+                        throw new Error('올바르지 않은 백업 파일 형식입니다.');
+                    }
+                    const base = createInitialState();
+                    appState = {
+                        ...base,
+                        ...imported,
+                        months: { ...base.months, ...imported.months },
+                        bachelor: {
+                            subjects: imported.bachelor.subjects || base.bachelor.subjects,
+                            weeks: { ...base.bachelor.weeks, ...(imported.bachelor.weeks || {}) },
+                            examMilestones: { ...base.bachelor.examMilestones, ...(imported.bachelor.examMilestones || {}) }
+                        }
+                    };
+                    saveState();
+                    switchTab(appState.activeTab || 'monthly');
+                    showToast('백업 데이터가 성공적으로 복원되었습니다.');
+                } catch (err) {
+                    showToast('유효하지 않은 JSON 백업 파일입니다.');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function openResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmResetData() {
+            localStorage.removeItem(STORAGE_KEY);
+            appState = createInitialState();
+            saveState();
+            closeResetModal();
+            switchTab('monthly');
+            showToast('모든 데이터가 초기 상태로 리셋되었습니다.');
+        }
+
+        // =========================================================================
+        // 8. 앱 초기화 실행
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            updateTopKPIs();
+            switchTab(appState.activeTab || 'monthly');
+        });
+    </script>
+</body>
+</html>
